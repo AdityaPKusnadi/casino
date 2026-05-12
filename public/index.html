@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open Slots - Premium Casino</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --gold:#d4a234;--gold-light:#f0d68a;--gold-dark:#8b6914;
+      --red:#8b1a1a;--red-bright:#c0392b;
+      --bg:#0c0d14;--bg-card:#12131b;--bg-surface:#181924;--bg-elevated:#1e2030;
+      --text:#d1cfc8;--text-muted:#7a7a7a;--text-bright:#f0ece4;
+      --accent-green:#27ae60;--accent-red:#e74c3c;--accent-blue:#2980b9;
+      --border:rgba(212,162,52,0.15);--border-strong:rgba(212,162,52,0.35);
+      --shadow:0 2px 12px rgba(0,0,0,0.6);
+      --glow:0 0 20px rgba(212,162,52,0.25);
+      --frame:#5a3a1a;--frame-light:#8b6b3a;--frame-dark:#3a2210;
+    }
+    html{scroll-behavior:smooth}
+    body{
+      font-family:'Inter',system-ui,-apple-system,sans-serif;
+      background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;
+      background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(90,58,26,0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(139,26,26,0.04) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 100%, rgba(212,162,52,0.03) 0%, transparent 40%);
+    }
+
+    /* ===== AMBIENT PARTICLES ===== */
+    #particles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+    .particle{
+      position:absolute;width:2px;height:2px;background:var(--gold);border-radius:50%;
+      opacity:0;animation:floatUp linear infinite;
+    }
+    @keyframes floatUp{
+      0%{opacity:0;transform:translateY(100vh) scale(0)}
+      10%{opacity:0.5}
+      90%{opacity:0.2}
+      100%{opacity:0;transform:translateY(-20vh) scale(1)}
+    }
+
+    /* ===== HEADER ===== */
+    header{
+      background:linear-gradient(180deg,#15161e 0%,#0e0f15 100%);
+      border-bottom:1px solid var(--border);
+      padding:0 28px;height:56px;
+      display:flex;align-items:center;justify-content:space-between;
+      position:sticky;top:0;z-index:100;
+      box-shadow:0 2px 20px rgba(0,0,0,0.5);
+    }
+    .logo{
+      font-family:'Cinzel',serif;font-size:1.2rem;font-weight:700;
+      color:var(--gold);letter-spacing:3px;cursor:pointer;
+      text-shadow:0 0 20px rgba(212,162,52,0.3);
+      display:flex;align-items:center;gap:10px;
+    }
+    .logo-icon{
+      width:30px;height:30px;border-radius:4px;
+      background:linear-gradient(135deg,var(--gold-dark),var(--gold));
+      display:flex;align-items:center;justify-content:center;
+      font-size:14px;color:#0b0c10;font-weight:900;
+    }
+    .header-right{display:flex;align-items:center;gap:12px}
+    .balance-display{
+      background:linear-gradient(135deg,rgba(212,162,52,0.08),rgba(212,162,52,0.03));
+      border:1px solid var(--border-strong);border-radius:6px;
+      padding:5px 14px;display:flex;align-items:center;gap:8px;
+    }
+    .balance-display .bal-label{font-size:0.65rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px}
+    .balance-display .bal-value{font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;color:var(--gold-light)}
+    .header-sep{width:1px;height:24px;background:rgba(255,255,255,0.06)}
+
+    /* Buttons */
+    .btn{
+      padding:8px 18px;border-radius:4px;border:none;cursor:pointer;
+      font-family:'Inter',sans-serif;font-weight:600;font-size:0.8rem;
+      transition:all 0.15s;letter-spacing:0.3px;
+    }
+    .btn:hover{filter:brightness(1.15)}
+    .btn:active{transform:scale(0.97)}
+    .btn-primary{
+      background:linear-gradient(180deg,var(--gold) 0%,var(--gold-dark) 100%);
+      color:#0b0c10;box-shadow:0 2px 8px rgba(212,162,52,0.3);
+    }
+    .btn-secondary{background:var(--bg-surface);color:var(--text);border:1px solid rgba(255,255,255,0.08)}
+    .btn-success{background:var(--accent-green);color:#fff}
+    .btn-danger{background:var(--accent-red);color:#fff}
+    .btn-ghost{background:transparent;color:var(--gold);border:1px solid var(--border-strong)}
+    .btn-ghost:hover{background:rgba(212,162,52,0.08)}
+    .btn-small{padding:5px 10px;font-size:0.72rem}
+
+    /* ===== VIEWS ===== */
+    .view{display:none;position:relative;z-index:1}
+    .view.active{display:block}
+
+    /* ===== AUTH VIEW ===== */
+    .auth-container{
+      max-width:400px;margin:0 auto;padding:50px 20px;
+      display:flex;flex-direction:column;align-items:center;
+    }
+    .auth-brand{text-align:center;margin-bottom:28px}
+    .auth-brand-icon{
+      width:60px;height:60px;border-radius:12px;margin:0 auto 14px;
+      background:linear-gradient(135deg,var(--gold-dark),var(--gold));
+      display:flex;align-items:center;justify-content:center;
+      font-size:26px;box-shadow:var(--glow);
+    }
+    .auth-brand h1{
+      font-family:'Cinzel',serif;font-size:1.5rem;font-weight:700;
+      color:var(--gold-light);letter-spacing:4px;margin-bottom:6px;
+    }
+    .auth-brand p{color:var(--text-muted);font-size:0.82rem}
+    .auth-card{
+      background:var(--bg-card);border-radius:8px;padding:28px;width:100%;
+      border:1px solid rgba(255,255,255,0.04);
+      box-shadow:0 8px 40px rgba(0,0,0,0.4);
+    }
+    .error-msg{
+      background:rgba(231,76,60,0.08);border:1px solid rgba(231,76,60,0.3);
+      color:var(--accent-red);padding:10px 12px;border-radius:4px;
+      margin-bottom:16px;font-size:0.82rem;display:none;
+    }
+    .auth-tabs{
+      display:flex;margin-bottom:20px;border-radius:4px;overflow:hidden;
+      border:1px solid rgba(255,255,255,0.06);background:var(--bg);
+    }
+    .auth-tab{
+      flex:1;padding:10px;text-align:center;cursor:pointer;
+      font-weight:600;font-size:0.82rem;color:var(--text-muted);transition:all 0.2s;
+    }
+    .auth-tab.active{background:var(--gold);color:#0b0c10}
+    .form-group{margin-bottom:14px}
+    .form-group label{
+      display:block;margin-bottom:5px;font-size:0.72rem;font-weight:600;
+      color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;
+    }
+    .form-group input{
+      width:100%;padding:10px 12px;border-radius:4px;
+      border:1px solid rgba(255,255,255,0.06);
+      background:var(--bg);color:var(--text-bright);font-size:0.9rem;
+      font-family:'Inter',sans-serif;transition:border-color 0.2s;
+    }
+    .form-group input:focus{outline:none;border-color:var(--gold-dark);box-shadow:0 0 0 2px rgba(212,162,52,0.1)}
+    .form-group input::placeholder{color:rgba(255,255,255,0.12)}
+    .auth-divider{
+      text-align:center;margin:18px 0;color:var(--text-muted);
+      position:relative;font-size:0.8rem;
+    }
+    .auth-divider::before,.auth-divider::after{
+      content:'';position:absolute;top:50%;width:40%;height:1px;background:rgba(255,255,255,0.06);
+    }
+    .auth-divider::before{left:0}.auth-divider::after{right:0}
+
+    /* ===== LOBBY VIEW ===== */
+    .lobby-container{max-width:1200px;margin:0 auto;padding:24px 28px}
+    .lobby-header{text-align:center;margin-bottom:28px}
+    .lobby-header h1{
+      font-family:'Cinzel',serif;font-size:1.8rem;font-weight:900;
+      color:var(--text-bright);letter-spacing:2px;margin-bottom:6px;
+    }
+    .lobby-header p{color:var(--text-muted);font-size:0.9rem;margin-bottom:20px}
+    .filter-bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+    .filter-btn{
+      padding:7px 18px;border-radius:3px;
+      border:1px solid rgba(255,255,255,0.06);
+      background:var(--bg-card);color:var(--text-muted);
+      cursor:pointer;font-size:0.78rem;font-weight:500;
+      font-family:'Inter',sans-serif;transition:all 0.15s;
+    }
+    .filter-btn.active,.filter-btn:hover{
+      background:var(--gold);color:#0b0c10;border-color:var(--gold);
+    }
+
+    /* Game Cards — Pragmatic Style with decorative orange/gold borders */
+    .games-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+      gap:20px;margin-top:24px;
+    }
+    .game-card{
+      border-radius:10px;overflow:hidden;cursor:pointer;
+      transition:all 0.3s;position:relative;
+      background:var(--bg-card);
+      border:2px solid rgba(139,105,20,0.25);
+    }
+    .game-card::before{
+      content:'';position:absolute;inset:-2px;border-radius:12px;
+      background:linear-gradient(135deg,rgba(212,162,52,0.4),rgba(139,105,20,0.1),rgba(212,162,52,0.4));
+      z-index:-1;opacity:0;transition:opacity 0.3s;
+    }
+    .game-card:hover::before{opacity:1}
+    .game-card:hover{
+      transform:translateY(-5px) scale(1.02);
+      box-shadow:0 12px 40px rgba(0,0,0,0.6),0 0 30px rgba(212,162,52,0.12);
+      border-color:var(--gold);
+    }
+    .game-card-banner{
+      height:200px;display:flex;align-items:center;justify-content:center;
+      position:relative;overflow:hidden;
+    }
+    .game-card-banner .game-icon{
+      font-size:4.5rem;z-index:2;
+      filter:drop-shadow(0 6px 16px rgba(0,0,0,0.6));
+      transition:transform 0.3s;
+    }
+    .game-card:hover .game-icon{transform:scale(1.1)}
+    .game-card-banner .game-title-overlay{
+      position:absolute;bottom:10px;left:0;right:0;z-index:3;text-align:center;
+    }
+    .game-card-banner .game-title-overlay h3{
+      font-family:'Cinzel',serif;font-size:1.1rem;font-weight:900;
+      color:#fff;text-shadow:0 2px 8px rgba(0,0,0,0.8),0 0 20px rgba(0,0,0,0.5);
+      letter-spacing:1px;
+    }
+    .game-card-banner::before{
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,0.85) 100%);z-index:1;
+    }
+    .game-card-banner::after{
+      content:'';position:absolute;inset:0;opacity:0.04;
+      background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,255,255,0.05) 2px,rgba(255,255,255,0.05) 4px);
+    }
+    .game-card-info{padding:12px 14px;background:var(--bg-card)}
+    .game-card-info .game-provider{font-size:0.68rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
+    .game-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+    .game-tag{
+      display:inline-block;padding:2px 7px;border-radius:2px;
+      font-size:0.62rem;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;
+    }
+    .tag-rtp{background:rgba(39,174,96,0.12);color:#27ae60;border:1px solid rgba(39,174,96,0.2)}
+    .tag-volatility{background:rgba(212,162,52,0.1);color:var(--gold);border:1px solid rgba(212,162,52,0.2)}
+    .tag-feature{background:rgba(41,128,185,0.1);color:#5dade2;border:1px solid rgba(41,128,185,0.2)}
+    .game-card-info .bet-range{font-size:0.72rem;color:var(--text-muted)}
+
+    /* ===== GAME VIEW ===== */
+    .game-container{max-width:980px;margin:0 auto;padding:10px 16px 30px}
+    
+    /* Game top bar */
+    .game-top-bar{
+      display:flex;align-items:center;justify-content:space-between;
+      margin-bottom:10px;
+    }
+    .game-top-bar .back-btn{
+      background:none;border:none;color:var(--text-muted);cursor:pointer;
+      font-size:0.82rem;padding:6px 0;display:flex;align-items:center;gap:6px;
+      font-family:'Inter',sans-serif;transition:color 0.15s;
+    }
+    .game-top-bar .back-btn:hover{color:var(--gold)}
+    .game-top-bar .game-name-display{
+      font-family:'Cinzel',serif;font-size:1rem;font-weight:700;
+      color:var(--gold-light);letter-spacing:1.5px;
+      text-shadow:0 0 20px rgba(212,162,52,0.2);
+    }
+
+    /* Free spins */
+    .free-spins-banner{
+      background:linear-gradient(135deg,rgba(39,174,96,0.15),rgba(39,174,96,0.04));
+      border:1px solid rgba(39,174,96,0.3);border-radius:6px;
+      padding:10px 16px;text-align:center;margin-bottom:8px;display:none;
+    }
+    .free-spins-banner.show{display:block;animation:slideDown 0.3s ease-out}
+    .free-spins-banner h3{
+      font-family:'Oswald',sans-serif;font-size:0.95rem;
+      color:#27ae60;letter-spacing:2px;margin-bottom:2px;
+    }
+    .free-spins-banner p{font-size:0.8rem;color:var(--text-muted)}
+    @keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+    /* ===== SLOT MACHINE FRAME — WOODEN/ORNATE BORDER ===== */
+    .slot-frame{
+      position:relative;border-radius:14px;overflow:visible;
+      background:linear-gradient(180deg,#3a2210,#5a3a1a 8%,#6b4a28 50%,#5a3a1a 92%,#3a2210);
+      padding:10px;
+      box-shadow:
+        0 10px 50px rgba(0,0,0,0.7),
+        0 0 0 2px rgba(212,162,52,0.15),
+        inset 0 1px 0 rgba(255,255,255,0.1),
+        inset 0 -1px 0 rgba(0,0,0,0.4);
+    }
+    /* Gold trim on frame */
+    .slot-frame::before{
+      content:'';position:absolute;inset:3px;border-radius:11px;
+      border:1px solid rgba(212,162,52,0.2);pointer-events:none;z-index:5;
+    }
+    .slot-frame::after{
+      content:'';position:absolute;inset:0;border-radius:14px;
+      border:2px solid rgba(90,58,26,0.6);pointer-events:none;
+      box-shadow:inset 0 2px 4px rgba(255,255,255,0.05);
+    }
+    /* Bolt decorations */
+    .frame-bolt{
+      position:absolute;width:16px;height:16px;border-radius:50%;z-index:6;
+      background:radial-gradient(circle at 35% 30%,#dbb96a,#8b6b3a 50%,#5a3a1a 100%);
+      box-shadow:inset 0 1px 2px rgba(255,255,255,0.4),0 1px 3px rgba(0,0,0,0.6);
+      border:1px solid rgba(90,58,26,0.8);
+    }
+    .frame-bolt::after{
+      content:'';position:absolute;inset:4px;border-radius:50%;
+      background:radial-gradient(circle at 40% 35%,rgba(255,255,255,0.15),transparent);
+    }
+    .frame-bolt.tl{top:6px;left:6px}
+    .frame-bolt.tr{top:6px;right:6px}
+    .frame-bolt.bl{bottom:6px;left:6px}
+    .frame-bolt.br{bottom:6px;right:6px}
+
+    .reel-area{
+      background:linear-gradient(180deg,#06070c,#0a0b14,#06070c);
+      border-radius:8px;overflow:hidden;position:relative;
+      box-shadow:inset 0 4px 15px rgba(0,0,0,0.8),inset 0 -4px 15px rgba(0,0,0,0.6);
+      border:1px solid rgba(0,0,0,0.5);
+    }
+    .reel-grid{
+      display:grid;gap:5px;padding:10px;position:relative;z-index:1;
+    }
+    /* Dark vignette overlay on reels */
+    .reel-area::after{
+      content:'';position:absolute;inset:0;pointer-events:none;z-index:2;
+      box-shadow:inset 0 12px 30px rgba(0,0,0,0.6),inset 0 -12px 30px rgba(0,0,0,0.5);
+    }
+
+    /* ===== SYMBOL TILES — COLORED BACKGROUNDS LIKE PRAGMATIC PLAY ===== */
+    .reel-cell{
+      border-radius:8px;display:flex;align-items:center;justify-content:center;
+      font-weight:700;padding:4px 2px;min-height:88px;
+      position:relative;overflow:hidden;transition:all 0.25s;
+      border:1px solid rgba(255,255,255,0.04);
+      box-shadow:0 2px 6px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.05);
+    }
+    /* Tile gloss highlight */
+    .reel-cell::before{
+      content:'';position:absolute;top:0;left:0;right:0;height:45%;
+      background:linear-gradient(180deg,rgba(255,255,255,0.1) 0%,transparent 100%);
+      pointer-events:none;z-index:1;border-radius:8px 8px 0 0;
+    }
+    /* Subtle inner border glow */
+    .reel-cell::after{
+      content:'';position:absolute;inset:0;border-radius:8px;
+      box-shadow:inset 0 0 8px rgba(0,0,0,0.3);pointer-events:none;z-index:1;
+    }
+    .reel-cell.winning{
+      border-color:var(--gold) !important;
+      box-shadow:0 0 20px rgba(212,162,52,0.5),inset 0 0 20px rgba(212,162,52,0.12) !important;
+      animation:winPulse 0.7s ease-in-out infinite alternate;
+      z-index:3;transform:scale(1.06);
+    }
+    .reel-cell.spinning{animation:reelSpin 0.06s linear infinite}
+    @keyframes winPulse{
+      from{box-shadow:0 0 12px rgba(212,162,52,0.3),inset 0 0 12px rgba(212,162,52,0.06)}
+      to{box-shadow:0 0 28px rgba(212,162,52,0.6),inset 0 0 24px rgba(212,162,52,0.15)}
+    }
+    @keyframes reelSpin{
+      0%{opacity:0.2;transform:translateY(-4px)}
+      50%{opacity:0.7;transform:translateY(4px)}
+      100%{opacity:0.2;transform:translateY(-4px)}
+    }
+
+    /* Symbol tile color classes — each symbol type gets a distinct card color */
+    .tile-red{background:linear-gradient(180deg,#7a2020 0%,#521515 100%);border-color:rgba(122,32,32,0.4) !important}
+    .tile-green{background:linear-gradient(180deg,#1d6630 0%,#124420 100%);border-color:rgba(29,102,48,0.4) !important}
+    .tile-blue{background:linear-gradient(180deg,#1a3d72 0%,#122a50 100%);border-color:rgba(26,61,114,0.4) !important}
+    .tile-purple{background:linear-gradient(180deg,#501a72 0%,#381250 100%);border-color:rgba(80,26,114,0.4) !important}
+    .tile-brown{background:linear-gradient(180deg,#5c4020 0%,#3e2c16 100%);border-color:rgba(92,64,32,0.4) !important}
+    .tile-teal{background:linear-gradient(180deg,#1a5c5c 0%,#123e3e 100%);border-color:rgba(26,92,92,0.4) !important}
+    .tile-orange{background:linear-gradient(180deg,#72501a 0%,#503812 100%);border-color:rgba(114,80,26,0.4) !important}
+    .tile-dark{background:linear-gradient(180deg,#2c2c3a 0%,#1c1c26 100%);border-color:rgba(44,44,58,0.4) !important}
+    .tile-gold{
+      background:linear-gradient(180deg,#6b5a1a 0%,#4a3e12 100%);
+      border-color:rgba(212,162,52,0.35) !important;
+      box-shadow:0 2px 6px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.08),0 0 10px rgba(212,162,52,0.08) !important;
+    }
+    .tile-pink{background:linear-gradient(180deg,#6b1a50 0%,#4a1238 100%);border-color:rgba(107,26,80,0.4) !important}
+    .tile-wild{
+      background:linear-gradient(135deg,#6b5a1a 0%,#8b7520 40%,#6b5a1a 100%);
+      border-color:rgba(212,162,52,0.5) !important;
+      box-shadow:0 2px 6px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.12),0 0 14px rgba(212,162,52,0.15) !important;
+    }
+    .tile-scatter{
+      background:linear-gradient(135deg,#1a5a2a 0%,#27ae60 40%,#1a5a2a 100%);
+      border-color:rgba(39,174,96,0.5) !important;
+      box-shadow:0 2px 6px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.12),0 0 14px rgba(39,174,96,0.15) !important;
+    }
+    .tile-default{background:linear-gradient(180deg,#22222e 0%,#181820 100%)}
+
+    .symbol-display{text-align:center;line-height:1.1;position:relative;z-index:2}
+    .symbol-icon{font-size:2.4rem;display:block;margin-bottom:2px;filter:drop-shadow(0 3px 6px rgba(0,0,0,0.6))}
+    .symbol-name{
+      font-size:0.55rem;color:rgba(255,255,255,0.45);display:block;
+      letter-spacing:0.3px;text-shadow:0 1px 3px rgba(0,0,0,0.7);
+      font-weight:600;text-transform:uppercase;
+    }
+
+    /* ===== WIN DISPLAY (inside frame) ===== */
+    .win-display{
+      text-align:center;padding:12px;display:none;
+      background:linear-gradient(180deg,rgba(6,7,12,0.95),rgba(6,7,12,0.88));
+      margin:0;border-radius:0 0 6px 6px;
+    }
+    .win-display.show,.win-display.win.show,.win-display.loss.show,.win-display.bigwin.show{display:block;animation:winReveal 0.4s ease-out}
+    .win-label{font-size:0.72rem;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;font-weight:700}
+    .win-amount{
+      font-family:'Oswald',sans-serif;font-size:2.2rem;font-weight:700;
+      color:var(--gold-light);text-shadow:0 0 30px rgba(212,162,52,0.3);
+    }
+    .win-display.loss .win-amount{color:var(--text-muted);font-size:1.2rem;text-shadow:none}
+    .win-display.bigwin .win-label{color:var(--gold);font-size:0.85rem}
+    .win-display.bigwin .win-amount{
+      font-size:3rem;
+      text-shadow:0 0 40px rgba(212,162,52,0.5),0 0 80px rgba(212,162,52,0.2);
+      animation:bigWinPulse 0.5s ease-in-out infinite alternate;
+    }
+    @keyframes bigWinPulse{from{transform:scale(1)}to{transform:scale(1.04)}}
+    @keyframes winReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+
+    /* ===== PRAGMATIC-STYLE BOTTOM CONTROLS ===== */
+    .controls-panel{
+      background:linear-gradient(180deg,#16171f 0%,#101118 100%);
+      border-radius:12px;margin-top:10px;overflow:hidden;
+      border:1px solid rgba(255,255,255,0.04);
+      box-shadow:0 4px 24px rgba(0,0,0,0.5);
+    }
+    /* Main controls row */
+    .ctrl-main{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:14px 20px;
+    }
+    /* Left: Info section (CREDIT / BET) */
+    .ctrl-info{display:flex;align-items:center;gap:18px;flex:0 0 auto}
+    .ctrl-info-item{display:flex;flex-direction:column;align-items:flex-start}
+    .ctrl-info-item .ctrl-label{
+      font-size:0.58rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1.8px;
+      font-weight:700;margin-bottom:1px;
+    }
+    .ctrl-info-item .ctrl-value{
+      font-family:'Oswald',sans-serif;font-size:1.15rem;font-weight:600;color:var(--text-bright);
+    }
+    .ctrl-info-sep{width:1px;height:32px;background:rgba(255,255,255,0.06)}
+
+    /* Center: Turbo hint */
+    .turbo-hint{
+      font-size:0.68rem;font-weight:600;
+      color:rgba(255,255,255,0.2);letter-spacing:2px;text-transform:uppercase;
+      text-align:center;flex:1;white-space:nowrap;
+    }
+
+    /* Right: Spin area */
+    .ctrl-spin-area{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+    .bet-adjust{
+      width:38px;height:38px;border-radius:50%;
+      border:2px solid rgba(255,255,255,0.1);
+      background:transparent;color:var(--text-muted);
+      cursor:pointer;font-size:1.3rem;display:flex;align-items:center;justify-content:center;
+      font-family:'Inter',sans-serif;transition:all 0.15s;
+    }
+    .bet-adjust:hover{border-color:var(--gold);color:var(--gold);background:rgba(212,162,52,0.05)}
+    .bet-adjust:active{transform:scale(0.92)}
+
+    /* SPIN BUTTON — Big circular with subtle glow */
+    .spin-btn{
+      width:68px;height:68px;border-radius:50%;border:none;cursor:pointer;
+      background:transparent;position:relative;transition:all 0.15s;padding:0;
+    }
+    .spin-btn .spin-ring{
+      position:absolute;inset:0;border-radius:50%;
+      border:3px solid rgba(255,255,255,0.12);transition:all 0.2s;
+    }
+    .spin-btn:hover .spin-ring{border-color:var(--gold);box-shadow:0 0 20px rgba(212,162,52,0.15)}
+    .spin-btn .spin-arrow{
+      position:absolute;inset:7px;border-radius:50%;
+      background:rgba(255,255,255,0.04);
+      display:flex;align-items:center;justify-content:center;transition:all 0.2s;
+    }
+    .spin-btn:hover .spin-arrow{background:rgba(212,162,52,0.1)}
+    .spin-btn .spin-arrow svg{
+      width:30px;height:30px;fill:none;stroke:rgba(255,255,255,0.5);stroke-width:2.5;
+      stroke-linecap:round;stroke-linejoin:round;transition:stroke 0.2s;
+    }
+    .spin-btn:hover .spin-arrow svg{stroke:var(--gold)}
+    .spin-btn:active{transform:scale(0.9)}
+    .spin-btn:disabled{opacity:0.25;cursor:not-allowed;transform:none !important}
+    .spin-btn:disabled .spin-arrow svg{animation:spinAnim 0.5s linear infinite}
+    @keyframes spinAnim{to{transform:rotate(360deg)}}
+
+    /* AUTOPLAY button */
+    .auto-btn{
+      padding:7px 16px;border-radius:20px;
+      border:2px solid rgba(255,255,255,0.08);background:transparent;
+      color:var(--text-muted);cursor:pointer;font-weight:700;font-size:0.65rem;
+      font-family:'Oswald',sans-serif;letter-spacing:1.8px;transition:all 0.15s;
+      text-transform:uppercase;
+    }
+    .auto-btn:hover{border-color:var(--gold);color:var(--gold)}
+    .auto-btn.active{background:var(--gold);color:#0b0c10;border-color:var(--gold)}
+
+    /* Bottom bar */
+    .ctrl-bottom{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:7px 20px;border-top:1px solid rgba(255,255,255,0.03);
+    }
+    .ctrl-bottom .back-link{
+      font-size:0.72rem;color:var(--text-muted);cursor:pointer;
+      display:flex;align-items:center;gap:5px;
+      transition:color 0.15s;background:none;border:none;font-family:'Inter',sans-serif;font-weight:500;
+    }
+    .ctrl-bottom .back-link:hover{color:var(--gold)}
+    .ctrl-bottom .game-info-text{font-size:0.65rem;color:rgba(255,255,255,0.25);letter-spacing:0.5px}
+    .info-btn{
+      width:30px;height:30px;border-radius:50%;
+      border:2px solid rgba(255,255,255,0.1);background:transparent;
+      color:var(--text-muted);cursor:pointer;font-size:0.78rem;font-weight:700;
+      display:flex;align-items:center;justify-content:center;
+      font-family:serif;transition:all 0.15s;
+    }
+    .info-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+    /* ===== PAYTABLE ===== */
+    .paytable{
+      background:var(--bg-card);border-radius:10px;padding:20px;
+      margin-top:14px;display:none;border:1px solid rgba(255,255,255,0.03);
+      box-shadow:0 4px 20px rgba(0,0,0,0.3);
+    }
+    .paytable.show{display:block;animation:slideDown 0.3s ease-out}
+    .paytable h3{
+      margin-bottom:14px;font-family:'Cinzel',serif;font-size:1rem;
+      color:var(--gold);letter-spacing:1px;
+    }
+    .paytable-grid{
+      display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;
+    }
+    .paytable-item{
+      background:var(--bg);border-radius:8px;padding:10px;text-align:center;
+      border:1px solid rgba(255,255,255,0.02);transition:border-color 0.2s;
+    }
+    .paytable-item:hover{border-color:var(--border)}
+    .paytable-item .sym-icon{font-size:1.8rem;margin-bottom:3px}
+    .paytable-item .sym-name{font-size:0.7rem;color:var(--text-muted);margin-bottom:5px}
+    .paytable-item .pays-list{font-size:0.68rem;color:var(--text);line-height:1.6}
+    .paytable-item .pays-list span{color:var(--gold-light);font-weight:700;font-family:'Oswald',sans-serif}
+
+    /* ===== GAMBLE OVERLAY ===== */
+    .overlay{
+      position:fixed;inset:0;background:rgba(0,0,0,0.88);
+      z-index:200;display:none;align-items:center;justify-content:center;
+      backdrop-filter:blur(4px);
+    }
+    .overlay.show{display:flex}
+    .overlay-card{
+      background:var(--bg-card);border-radius:12px;padding:28px;
+      max-width:380px;width:90%;text-align:center;
+      box-shadow:0 20px 60px rgba(0,0,0,0.6);
+      border:2px solid var(--border);
+    }
+    .overlay-card h2{font-family:'Cinzel',serif;font-size:1.2rem;color:var(--gold);letter-spacing:2px}
+    .gamble-card-display{
+      font-size:4rem;margin:16px 0;min-height:100px;
+      display:flex;align-items:center;justify-content:center;
+      background:var(--bg);border-radius:8px;border:2px solid rgba(255,255,255,0.04);
+    }
+    .gamble-buttons{display:flex;gap:12px;justify-content:center;margin-top:16px}
+    .gamble-btn-red{
+      padding:12px 32px;border-radius:6px;border:none;
+      background:linear-gradient(180deg,#c0392b,#8b1a1a);
+      color:white;font-weight:700;font-size:0.95rem;cursor:pointer;
+      font-family:'Oswald',sans-serif;letter-spacing:1px;
+      box-shadow:0 4px 12px rgba(192,57,43,0.3);
+    }
+    .gamble-btn-black{
+      padding:12px 32px;border-radius:6px;border:none;
+      background:linear-gradient(180deg,#34495e,#1a252f);
+      color:white;font-weight:700;font-size:0.95rem;cursor:pointer;
+      font-family:'Oswald',sans-serif;letter-spacing:1px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    /* ===== NOTIFICATION ===== */
+    .notification{
+      position:fixed;top:68px;right:20px;padding:12px 20px;
+      border-radius:6px;font-weight:600;z-index:300;font-size:0.82rem;
+      transform:translateX(120%);transition:transform 0.3s;
+      box-shadow:0 4px 20px rgba(0,0,0,0.4);
+    }
+    .notification.show{transform:translateX(0)}
+    .notification.success{background:var(--accent-green);color:white}
+    .notification.error{background:var(--accent-red);color:white}
+    .notification.info{background:var(--accent-blue);color:white}
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:768px){
+      header{padding:0 14px;height:50px}
+      .logo{font-size:1rem;letter-spacing:2px}
+      .balance-display{padding:4px 10px}
+      .balance-display .bal-value{font-size:0.9rem}
+      .lobby-container{padding:16px}
+      .lobby-header h1{font-size:1.35rem}
+      .games-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+      .game-card-banner{height:160px}
+      .game-container{padding:8px 10px 20px}
+      .reel-grid{padding:6px;gap:3px}
+      .reel-cell{min-height:64px;padding:3px 1px;border-radius:6px}
+      .symbol-icon{font-size:1.8rem}
+      .symbol-name{font-size:0.48rem}
+      .ctrl-main{padding:10px 12px}
+      .turbo-hint{display:none}
+      .spin-btn{width:58px;height:58px}
+      .auth-container{padding:24px 16px}
+      .ctrl-info{gap:12px}
+      .ctrl-info-item .ctrl-value{font-size:1rem}
+    }
+    @media(max-width:480px){
+      .games-grid{grid-template-columns:1fr}
+      .ctrl-info{gap:8px}
+      .ctrl-info-item .ctrl-value{font-size:0.9rem}
+      .spin-btn{width:50px;height:50px}
+      .slot-frame{padding:6px;border-radius:10px}
+      .reel-cell{min-height:56px;border-radius:5px}
+      .symbol-icon{font-size:1.5rem}
+      .bet-adjust{width:32px;height:32px;font-size:1rem}
+      .auto-btn{padding:5px 10px;font-size:0.6rem}
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar{width:6px}
+    ::-webkit-scrollbar-track{background:var(--bg)}
+    ::-webkit-scrollbar-thumb{background:rgba(212,162,52,0.2);border-radius:3px}
+    ::-webkit-scrollbar-thumb:hover{background:rgba(212,162,52,0.35)}
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Particles -->
+  <div id="particles"></div>
+
+  <!-- Notification -->
+  <div class="notification" id="notification"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo" onclick="showView('lobby')">
+      <div class="logo-icon">S</div>
+      OPEN SLOTS
+    </div>
+    <div class="header-right">
+      <div class="balance-display" id="balanceDisplay" style="display:none">
+        <div>
+          <div class="bal-label">Balance</div>
+          <div class="bal-value"><span id="balanceAmount">0.00</span> <small id="balanceCurrency" style="font-size:0.65rem;opacity:0.5">USD</small></div>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-small" id="depositBtn" style="display:none" onclick="quickDeposit()">+ Deposit</button>
+      <div class="header-sep"></div>
+      <span id="usernameDisplay" style="font-size:0.78rem;color:var(--text-muted)"></span>
+      <button class="btn btn-secondary btn-small" id="logoutBtn" style="display:none" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- AUTH VIEW -->
+  <div class="view active" id="authView">
+    <div class="auth-container">
+      <div class="auth-brand">
+        <div class="auth-brand-icon">🎰</div>
+        <h1>OPEN SLOTS</h1>
+        <p>Premium Casino Experience</p>
+      </div>
+      <div class="auth-card">
+        <div class="error-msg" id="authError"></div>
+        <div class="auth-tabs">
+          <div class="auth-tab active" onclick="switchAuthTab('login')">Login</div>
+          <div class="auth-tab" onclick="switchAuthTab('register')">Register</div>
+        </div>
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="loginUsername" placeholder="Enter username" required>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter password" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;padding:11px">Login</button>
+        </form>
+        <form id="registerForm" style="display:none" onsubmit="handleRegister(event)">
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="regUsername" placeholder="Choose username (3+ chars)" required>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="regPassword" placeholder="Choose password (6+ chars)" required>
+          </div>
+          <div class="form-group">
+            <label>Email (optional)</label>
+            <input type="email" id="regEmail" placeholder="your@email.com">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;padding:11px">Create Account</button>
+        </form>
+        <div class="auth-divider">or</div>
+        <button class="btn btn-success" style="width:100%;padding:11px" onclick="handleDemo()">
+          Play Demo &mdash; Free $10,000
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOBBY VIEW -->
+  <div class="view" id="lobbyView">
+    <div class="lobby-container">
+      <div class="lobby-header">
+        <h1>SLOT GAMES</h1>
+        <p>Find out more about our premium games</p>
+        <div class="filter-bar">
+          <button class="filter-btn active" onclick="filterGames('all', this)">All Games</button>
+          <button class="filter-btn" onclick="filterGames('video-slots', this)">Video Slots</button>
+          <button class="filter-btn" onclick="filterGames('classic-slots', this)">Classic</button>
+          <button class="filter-btn" onclick="filterGames('high', this)">High Volatility</button>
+          <button class="filter-btn" onclick="filterGames('medium', this)">Medium Volatility</button>
+        </div>
+      </div>
+      <div class="games-grid" id="gamesGrid"></div>
+    </div>
+  </div>
+
+  <!-- GAME VIEW -->
+  <div class="view" id="gameView">
+    <div class="game-container">
+      
+      <!-- Free Spins Banner -->
+      <div class="free-spins-banner" id="freeSpinsBanner">
+        <h3>FREE SPINS</h3>
+        <p><span id="fsRemaining">0</span> spins remaining &bull; Won: <span id="fsTotalWin">0.00</span></p>
+      </div>
+      
+      <!-- Slot Machine Frame -->
+      <div class="slot-frame" id="slotFrame">
+        <div class="frame-bolt tl"></div>
+        <div class="frame-bolt tr"></div>
+        <div class="frame-bolt bl"></div>
+        <div class="frame-bolt br"></div>
+        <div class="reel-area">
+          <div class="reel-grid" id="reelGrid"></div>
+        </div>
+        <!-- Win Display inside frame -->
+        <div class="win-display" id="winDisplay">
+          <div class="win-label" id="winLabel">YOU WIN</div>
+          <div class="win-amount" id="winAmount">0.00</div>
+        </div>
+      </div>
+
+      <!-- Pragmatic-Style Controls -->
+      <div class="controls-panel">
+        <div class="ctrl-main">
+          <!-- Left: Credit & Bet info -->
+          <div class="ctrl-info">
+            <button class="info-btn" onclick="togglePaytable()" title="Paytable">i</button>
+            <div class="ctrl-info-item">
+              <span class="ctrl-label">Credit</span>
+              <span class="ctrl-value" id="creditDisplay">$0.00</span>
+            </div>
+            <div class="ctrl-info-sep"></div>
+            <div class="ctrl-info-item">
+              <span class="ctrl-label">Bet</span>
+              <span class="ctrl-value" id="totalBetDisplay">$0.00</span>
+            </div>
+          </div>
+          
+          <!-- Center: Turbo hint -->
+          <div class="turbo-hint">Hold Space for Turbo Spin</div>
+          
+          <!-- Right: Bet adjust + Spin + Auto -->
+          <div class="ctrl-spin-area">
+            <button class="bet-adjust" onclick="adjustBet(-1)" title="Decrease bet">&#8722;</button>
+            <button class="spin-btn" id="spinBtn" onclick="handleSpin()" title="Spin">
+              <div class="spin-ring"></div>
+              <div class="spin-arrow">
+                <svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4a8 8 0 1 0 8 8h-2a6 6 0 1 1-1.76-4.24"/><path d="M19 4v5h-5"/></svg>
+              </div>
+            </button>
+            <button class="bet-adjust" onclick="adjustBet(1)" title="Increase bet">+</button>
+            <button class="auto-btn" id="autoSpinBtn" onclick="toggleAutoSpin()">Autoplay</button>
+          </div>
+        </div>
+        
+        <!-- Bottom bar -->
+        <div class="ctrl-bottom">
+          <button class="back-link" onclick="showView('lobby')">&#10094; Back to Games</button>
+          <span class="game-info-text" id="gameSubtitle"></span>
+        </div>
+      </div>
+
+      <!-- Hidden bet input for JS -->
+      <input type="hidden" id="betInput" value="0.20">
+      <span style="display:none" id="paylinesDisplay">0</span>
+      <span style="display:none" id="gameTitle"></span>
+      
+      <!-- Paytable -->
+      <div class="paytable" id="paytable">
+        <h3>PAYTABLE</h3>
+        <div class="paytable-grid" id="paytableGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gamble Overlay -->
+  <div class="overlay" id="gambleOverlay">
+    <div class="overlay-card">
+      <h2>GAMBLE</h2>
+      <p style="color:var(--text-muted);margin-top:4px;font-size:0.82rem">Double or Nothing</p>
+      <p style="margin-top:10px;font-size:0.88rem">Win Amount: <strong id="gambleAmount" style="color:var(--gold-light);font-family:'Oswald',sans-serif;font-size:1.2rem">0.00</strong></p>
+      <div class="gamble-card-display" id="gambleCardDisplay">?</div>
+      <p id="gambleResult" style="font-size:1.1rem;font-weight:700;min-height:28px"></p>
+      <div class="gamble-buttons">
+        <button class="gamble-btn-red" onclick="handleGamble('red')">RED</button>
+        <button class="gamble-btn-black" onclick="handleGamble('black')">BLACK</button>
+      </div>
+      <button class="btn btn-ghost" style="margin-top:16px" onclick="collectGamble()">Collect Win</button>
+    </div>
+  </div>
+
+<script>
+// ===== Particle System =====
+(function initParticles(){
+  const c=document.getElementById('particles');if(!c)return;
+  const count=window.innerWidth<768?12:25;
+  for(let i=0;i<count;i++){
+    const p=document.createElement('div');p.className='particle';
+    p.style.left=Math.random()*100+'%';
+    p.style.animationDuration=(10+Math.random()*16)+'s';
+    p.style.animationDelay=Math.random()*12+'s';
+    p.style.width=p.style.height=(1+Math.random()*2)+'px';
+    p.style.opacity=0;
+    c.appendChild(p);
+  }
+})();
+
+// ===== State =====
+const API = window.location.origin + '/api';
+let token = localStorage.getItem('slotToken') || null;
+let currentUser = null;
+let currentGame = null;
+let currentGameConfig = null;
+let games = [];
+let isSpinning = false;
+let autoSpin = false;
+let autoSpinCount = 0;
+let freeSpinsSession = null;
+let lastWinAmount = 0;
+
+// ===== Symbol emoji mapping =====
+const SYMBOL_ICONS = {
+  CROWN:'👑', RING:'💍', GOBLET:'🏆', NECKLACE:'📿',
+  GEM_RED:'🔴', GEM_BLUE:'🔵', GEM_GREEN:'🟢', GEM_PURPLE:'🟣',
+  WILD:'⭐', SCATTER:'💫',
+  WOLF:'🐺', EAGLE:'🦅', HORSE:'🐎', BISON:'🦬', COUGAR:'🐆', MOON:'🌕',
+  ACE:'🅰️', KING:'🤴', QUEEN:'👸', JACK:'🃏', TEN:'🔟',
+  PHARAOH:'👳', CLEOPATRA:'🏛️', ANUBIS:'🐕', HORUS:'👁️', SCARAB:'🪲',
+  SEVEN:'7️⃣', BELL:'🔔', WATERMELON:'🍉', GRAPE:'🍇', PLUM:'🍑',
+  ORANGE:'🍊', LEMON:'🍋', CHERRY:'🍒',
+  HEART_CANDY:'💖', BLUE_CANDY:'🧊', GREEN_CANDY:'🍬', ORANGE_CANDY:'🍭',
+  PURPLE_LOLLIPOP:'🍡', GREEN_LOLLIPOP:'🌿', RED_DROP:'❤️', BLUE_DROP:'💧',
+  ZEUS:'⚡', ATHENA:'🦉', POSEIDON:'🔱', PEGASUS:'🦄',
+  HELMET:'⛑️', SHIELD:'🛡️', SWORD:'⚔️', LAUREL:'🌿', COLUMN:'🏛️', OLIVE:'🫒',
+  DRAGON:'🐲', PHOENIX:'🦅', TIGER:'🐅', TURTLE:'🐢',
+  LANTERN:'🏮', FAN:'🪭', COIN:'🪙'
+};
+
+// ===== Symbol tile color mapping — Pragmatic Play style colored card backgrounds =====
+const SYMBOL_TILE_COLORS = {
+  // Special symbols
+  WILD:'tile-wild', SCATTER:'tile-scatter',
+  // Gates of Fortune
+  CROWN:'tile-gold', RING:'tile-red', GOBLET:'tile-orange', NECKLACE:'tile-green',
+  GEM_RED:'tile-red', GEM_BLUE:'tile-blue', GEM_GREEN:'tile-green', GEM_PURPLE:'tile-purple',
+  // Wolf Gold Rush
+  WOLF:'tile-blue', EAGLE:'tile-orange', HORSE:'tile-brown', BISON:'tile-dark', COUGAR:'tile-teal', MOON:'tile-gold',
+  // Card symbols
+  ACE:'tile-red', KING:'tile-blue', QUEEN:'tile-purple', JACK:'tile-green', TEN:'tile-teal',
+  // Pharaoh's Legacy
+  PHARAOH:'tile-gold', CLEOPATRA:'tile-purple', ANUBIS:'tile-dark', HORUS:'tile-blue', SCARAB:'tile-green',
+  // Blazing Fruits
+  SEVEN:'tile-red', BELL:'tile-gold', WATERMELON:'tile-green', GRAPE:'tile-purple',
+  PLUM:'tile-pink', ORANGE:'tile-orange', LEMON:'tile-orange', CHERRY:'tile-red',
+  // Sweet Candy Bonanza
+  HEART_CANDY:'tile-pink', BLUE_CANDY:'tile-blue', GREEN_CANDY:'tile-green', ORANGE_CANDY:'tile-orange',
+  PURPLE_LOLLIPOP:'tile-purple', GREEN_LOLLIPOP:'tile-teal', RED_DROP:'tile-red', BLUE_DROP:'tile-blue',
+  // Rise of Zeus
+  ZEUS:'tile-gold', ATHENA:'tile-purple', POSEIDON:'tile-blue', PEGASUS:'tile-teal',
+  HELMET:'tile-red', SHIELD:'tile-brown', SWORD:'tile-dark', LAUREL:'tile-green', COLUMN:'tile-dark', OLIVE:'tile-green',
+  // Lucky Dragon Fortune
+  DRAGON:'tile-gold', PHOENIX:'tile-red', TIGER:'tile-blue', TURTLE:'tile-teal',
+  LANTERN:'tile-red', FAN:'tile-purple', COIN:'tile-gold'
+};
+
+// ===== API Helper =====
+async function api(path, options = {}) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (token) headers['Authorization'] = `Bearer ${token}`;
+  const res = await fetch(`${API}${path}`, {
+    ...options,
+    headers: { ...headers, ...options.headers },
+    body: options.body ? JSON.stringify(options.body) : undefined
+  });
+  const data = await res.json();
+  if (!res.ok) throw { status: res.status, ...data };
+  return data;
+}
+
+// ===== Notification =====
+function notify(msg, type = 'info') {
+  const el = document.getElementById('notification');
+  el.textContent = msg;
+  el.className = `notification ${type} show`;
+  setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+// ===== View Management =====
+function showView(viewName) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(`${viewName}View`).classList.add('active');
+  if (viewName === 'lobby') {
+    loadGames();
+    autoSpin = false;
+    updateAutoSpinBtn();
+  }
+}
+
+// ===== Auth =====
+function switchAuthTab(tab) {
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
+  document.getElementById('authError').style.display = 'none';
+}
+
+function showAuthError(msg) {
+  const el = document.getElementById('authError');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+async function handleLogin(e) {
+  e.preventDefault();
+  try {
+    const data = await api('/auth/login', {
+      method: 'POST',
+      body: {
+        username: document.getElementById('loginUsername').value,
+        password: document.getElementById('loginPassword').value
+      }
+    });
+    onAuthSuccess(data);
+  } catch (err) {
+    showAuthError(err.error || 'Login failed');
+  }
+}
+
+async function handleRegister(e) {
+  e.preventDefault();
+  try {
+    const data = await api('/auth/register', {
+      method: 'POST',
+      body: {
+        username: document.getElementById('regUsername').value,
+        password: document.getElementById('regPassword').value,
+        email: document.getElementById('regEmail').value || undefined
+      }
+    });
+    onAuthSuccess(data);
+  } catch (err) {
+    showAuthError(err.error || 'Registration failed');
+  }
+}
+
+async function handleDemo() {
+  try {
+    const data = await api('/auth/demo', { method: 'POST' });
+    onAuthSuccess(data);
+    notify('Demo session started! You have $10,000 to play with.', 'success');
+  } catch (err) {
+    showAuthError(err.error || 'Failed to create demo session');
+  }
+}
+
+function onAuthSuccess(data) {
+  token = data.token;
+  currentUser = data.user;
+  localStorage.setItem('slotToken', token);
+  updateUI();
+  showView('lobby');
+}
+
+function logout() {
+  token = null;
+  currentUser = null;
+  localStorage.removeItem('slotToken');
+  autoSpin = false;
+  freeSpinsSession = null;
+  updateUI();
+  showView('auth');
+}
+
+function updateUI() {
+  const loggedIn = !!currentUser;
+  document.getElementById('balanceDisplay').style.display = loggedIn ? 'block' : 'none';
+  document.getElementById('depositBtn').style.display = loggedIn ? 'inline-block' : 'none';
+  document.getElementById('logoutBtn').style.display = loggedIn ? 'inline-block' : 'none';
+  document.getElementById('usernameDisplay').textContent = loggedIn ? currentUser.displayName || currentUser.username : '';
+  if (loggedIn) {
+    updateBalance(currentUser.balance);
+    document.getElementById('balanceCurrency').textContent = currentUser.currency || 'USD';
+  }
+}
+
+function updateBalance(amount) {
+  if (currentUser) currentUser.balance = amount;
+  document.getElementById('balanceAmount').textContent = amount.toFixed(2);
+  const cd = document.getElementById('creditDisplay');
+  if (cd) cd.textContent = '$' + amount.toFixed(2);
+}
+
+async function quickDeposit() {
+  try {
+    const data = await api('/wallet/deposit', {
+      method: 'POST',
+      body: { amount: 1000 }
+    });
+    updateBalance(data.balance);
+    notify('+$1,000 deposited!', 'success');
+  } catch (err) {
+    notify(err.error || 'Deposit failed', 'error');
+  }
+}
+
+// ===== Games Lobby =====
+async function loadGames() {
+  try {
+    const data = await api('/games');
+    games = data.games;
+    renderGames(games);
+  } catch (err) {
+    console.error('Failed to load games:', err);
+  }
+}
+
+function renderGames(gamesToRender) {
+  const grid = document.getElementById('gamesGrid');
+  grid.innerHTML = gamesToRender.map(g => {
+    const bgGrad = g.theme 
+      ? `linear-gradient(135deg, ${g.theme.background}dd, ${g.theme.primary}44)` 
+      : 'linear-gradient(135deg,#1a1b28,#0e0f15)';
+    const features = g.features || [];
+    
+    return `
+      <div class="game-card" onclick="openGame('${g.id}')">
+        <div class="game-card-banner" style="background:${bgGrad}">
+          <span class="game-icon">${getGameIcon(g.id)}</span>
+          <div class="game-title-overlay">
+            <h3>${g.name}</h3>
+          </div>
+        </div>
+        <div class="game-card-info">
+          <div class="game-provider">${g.provider} &bull; ${g.reelCount}x${g.rows}</div>
+          <div class="game-tags">
+            <span class="game-tag tag-rtp">RTP ${g.rtp}%</span>
+            <span class="game-tag tag-volatility">${g.volatility}</span>
+            ${features.slice(0, 2).map(f => `<span class="game-tag tag-feature">${f.replace(/([A-Z])/g, ' $1').trim()}</span>`).join('')}
+          </div>
+          <span class="bet-range">$${g.minBet} &ndash; $${g.maxBet}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function getGameIcon(gameId) {
+  const icons = {
+    'gates-of-fortune': '🏛️✨',
+    'wolf-gold-rush': '🐺🌙',
+    'pharaohs-legacy': '👁️🏛️',
+    'blazing-fruits': '🍒🔥',
+    'sweet-candy-bonanza': '🍬💖',
+    'rise-of-zeus': '⚡🏛️',
+    'lucky-dragon-fortune': '🐲🏮'
+  };
+  return icons[gameId] || '🎰';
+}
+
+function filterGames(filter, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  let filtered = games;
+  if (filter === 'video-slots' || filter === 'classic-slots') {
+    filtered = games.filter(g => g.category === filter);
+  } else if (filter === 'high' || filter === 'medium') {
+    filtered = games.filter(g => g.volatility && g.volatility.toLowerCase().includes(filter));
+  }
+  renderGames(filtered);
+}
+
+// ===== Game Play =====
+async function openGame(gameId) {
+  try {
+    const config = await api(`/games/${gameId}`);
+    currentGame = gameId;
+    currentGameConfig = config;
+    freeSpinsSession = null;
+    lastWinAmount = 0;
+    
+    document.getElementById('gameTitle').textContent = config.name;
+    document.getElementById('gameSubtitle').textContent = 
+      `${config.cols}x${config.rows} \u00b7 ${config.paylines} lines \u00b7 RTP ${config.rtp}%`;
+    
+    // Apply theme background to slot frame
+    const frame = document.getElementById('slotFrame');
+    if (config.theme && config.theme.background) {
+      frame.style.background = `linear-gradient(180deg,${config.theme.background}cc,#5a3a1a 8%,#6b4a28 50%,#5a3a1a 92%,${config.theme.background}cc)`;
+    } else {
+      frame.style.background = '';
+    }
+    
+    // Set bet
+    const betInput = document.getElementById('betInput');
+    betInput.value = config.minBet;
+    betInput.min = config.minBet;
+    betInput.max = config.maxBet;
+    betInput.step = config.minBet;
+    
+    document.getElementById('paylinesDisplay').textContent = config.paylines;
+    updateTotalBet();
+    
+    // Update credit display
+    if (currentUser) {
+      document.getElementById('creditDisplay').textContent = '$' + currentUser.balance.toFixed(2);
+    }
+    
+    // Build reel grid
+    buildReelGrid(config);
+    buildPaytable(config);
+    
+    // Reset displays
+    document.getElementById('winDisplay').className = 'win-display';
+    document.getElementById('freeSpinsBanner').className = 'free-spins-banner';
+    document.getElementById('paytable').classList.remove('show');
+    
+    showView('game');
+  } catch (err) {
+    notify('Failed to load game', 'error');
+  }
+}
+
+function buildReelGrid(config) {
+  const grid = document.getElementById('reelGrid');
+  grid.style.gridTemplateColumns = `repeat(${config.cols}, 1fr)`;
+  
+  let html = '';
+  for (let row = 0; row < config.rows; row++) {
+    for (let col = 0; col < config.cols; col++) {
+      html += `<div class="reel-cell tile-default" id="cell-${col}-${row}">
+        <div class="symbol-display">
+          <span class="symbol-icon">\u2753</span>
+        </div>
+      </div>`;
+    }
+  }
+  grid.innerHTML = html;
+}
+
+function updateReelGrid(gridData, winningPositions = new Set()) {
+  for (let col = 0; col < gridData.length; col++) {
+    for (let row = 0; row < gridData[col].length; row++) {
+      const cell = document.getElementById(`cell-${col}-${row}`);
+      if (!cell) continue;
+      
+      const symbolId = gridData[col][row];
+      const icon = SYMBOL_ICONS[symbolId] || '\u2753';
+      const name = symbolId ? symbolId.replace(/_/g, ' ') : '';
+      const tileColor = SYMBOL_TILE_COLORS[symbolId] || 'tile-default';
+      
+      cell.className = `reel-cell ${tileColor}`;
+      cell.innerHTML = `<div class="symbol-display">
+        <span class="symbol-icon">${icon}</span>
+        <span class="symbol-name">${name}</span>
+      </div>`;
+      
+      if (winningPositions.has(`${col}-${row}`)) {
+        cell.classList.add('winning');
+      }
+    }
+  }
+}
+
+function setSpinningAnimation(spinning) {
+  if (!currentGameConfig) return;
+  const spinSymbols = ['\ud83c\udfb0','\u2b50','\ud83d\udc8e','\ud83d\udd25','\ud83d\udcb0','\ud83d\udc51','\ud83d\udc3a','\u26a1'];
+  for (let col = 0; col < currentGameConfig.cols; col++) {
+    for (let row = 0; row < currentGameConfig.rows; row++) {
+      const cell = document.getElementById(`cell-${col}-${row}`);
+      if (cell) {
+        if (spinning) {
+          cell.className = 'reel-cell tile-dark spinning';
+          const sym = spinSymbols[Math.floor(Math.random()*spinSymbols.length)];
+          cell.innerHTML = `<div class="symbol-display"><span class="symbol-icon">${sym}</span></div>`;
+        } else {
+          cell.classList.remove('spinning');
+        }
+      }
+    }
+  }
+}
+
+function adjustBet(direction) {
+  const input = document.getElementById('betInput');
+  const step = parseFloat(input.step) || 0.10;
+  let value = parseFloat(input.value) + (step * direction);
+  value = Math.max(parseFloat(input.min), Math.min(parseFloat(input.max), value));
+  input.value = value.toFixed(2);
+  updateTotalBet();
+}
+
+function updateTotalBet() {
+  const bet = parseFloat(document.getElementById('betInput').value) || 0;
+  const paylines = parseInt(document.getElementById('paylinesDisplay').textContent) || 1;
+  const total = (bet * paylines).toFixed(2);
+  document.getElementById('totalBetDisplay').textContent = '$' + total;
+}
+
+// ===== Main spin handler =====
+async function handleSpin() {
+  if (isSpinning) return;
+  
+  const betAmount = parseFloat(document.getElementById('betInput').value);
+  if (!betAmount || betAmount <= 0) {
+    notify('Invalid bet amount', 'error');
+    return;
+  }
+  
+  isSpinning = true;
+  document.getElementById('spinBtn').disabled = true;
+  document.getElementById('winDisplay').className = 'win-display';
+  
+  setSpinningAnimation(true);
+  
+  try {
+    let result;
+    
+    if (freeSpinsSession && freeSpinsSession.spinsRemaining > 0) {
+      result = await api(`/games/${currentGame}/free-spin`, {
+        method: 'POST',
+        body: { sessionId: freeSpinsSession.sessionId }
+      });
+      
+      if (result.session) {
+        freeSpinsSession = result.session;
+        document.getElementById('fsRemaining').textContent = result.session.spinsRemaining;
+        document.getElementById('fsTotalWin').textContent = result.session.totalWin.toFixed(2);
+        
+        if (result.session.status === 'completed') {
+          setTimeout(() => {
+            document.getElementById('freeSpinsBanner').classList.remove('show');
+            freeSpinsSession = null;
+            notify(`Free spins completed! Total win: $${result.session.totalWin.toFixed(2)}`, 'success');
+          }, 2000);
+        }
+      }
+    } else {
+      result = await api(`/games/${currentGame}/spin`, {
+        method: 'POST',
+        body: { betAmount, betLevel: 1 }
+      });
+      
+      if (result.freeSpinsSession) {
+        freeSpinsSession = result.freeSpinsSession;
+        document.getElementById('freeSpinsBanner').classList.add('show');
+        document.getElementById('fsRemaining').textContent = freeSpinsSession.spinsRemaining;
+        document.getElementById('fsTotalWin').textContent = '0.00';
+        notify(`${freeSpinsSession.totalSpins} Free Spins Won!`, 'success');
+      }
+    }
+    
+    // Short delay for spinning animation then reveal
+    await new Promise(r => setTimeout(r, 800));
+    setSpinningAnimation(false);
+    
+    // Determine winning positions
+    const winPositions = new Set();
+    if (result.winningLines) {
+      for (const line of result.winningLines) {
+        if (line.positions && currentGameConfig) {
+          for (const colIdx of line.positions) {
+            const paylineRow = getPaylineRow(line.lineIndex, colIdx);
+            if (paylineRow !== undefined) {
+              winPositions.add(`${colIdx}-${paylineRow}`);
+            }
+          }
+        }
+      }
+    }
+    
+    updateReelGrid(result.grid, winPositions);
+    
+    if (result.balance !== undefined) {
+      updateBalance(result.balance);
+    }
+    
+    lastWinAmount = result.totalWin;
+    showWinDisplay(result.totalWin, betAmount);
+    
+  } catch (err) {
+    setSpinningAnimation(false);
+    notify(err.error || 'Spin failed', 'error');
+    if (err.status === 401) logout();
+  }
+  
+  isSpinning = false;
+  document.getElementById('spinBtn').disabled = false;
+  
+  // Auto-spin continuation
+  if (autoSpin && autoSpinCount > 0) {
+    autoSpinCount--;
+    if (autoSpinCount <= 0) {
+      autoSpin = false;
+      updateAutoSpinBtn();
+    } else {
+      updateAutoSpinBtn();
+      setTimeout(handleSpin, 1000);
+    }
+  } else if (freeSpinsSession && freeSpinsSession.spinsRemaining > 0) {
+    setTimeout(handleSpin, 1500);
+  }
+}
+
+function getPaylineRow(lineIndex, colIndex) {
+  return undefined;
+}
+
+function showWinDisplay(amount, betAmount) {
+  const display = document.getElementById('winDisplay');
+  const amountEl = document.getElementById('winAmount');
+  const labelEl = document.getElementById('winLabel');
+  
+  if (amount > 0) {
+    amountEl.textContent = '$' + amount.toFixed(2);
+    const multiplier = amount / betAmount;
+    if (multiplier >= 50) {
+      labelEl.textContent = 'MEGA WIN!';
+      display.className = 'win-display bigwin show';
+    } else if (multiplier >= 10) {
+      labelEl.textContent = 'BIG WIN!';
+      display.className = 'win-display bigwin show';
+    } else {
+      labelEl.textContent = 'YOU WIN';
+      display.className = 'win-display win show';
+    }
+    
+    // Show gamble button if feature available
+    if (currentGameConfig && !freeSpinsSession) {
+      const gameData = games.find(g => g.id === currentGame);
+      if (gameData && gameData.features && gameData.features.includes('gambleFeature')) {
+        labelEl.innerHTML += ' <button class="btn btn-small btn-ghost" style="margin-left:10px;vertical-align:middle" onclick="openGamble()">GAMBLE</button>';
+      }
+    }
+  } else {
+    labelEl.textContent = 'No Win';
+    amountEl.textContent = '$0.00';
+    display.className = 'win-display loss show';
+  }
+}
+
+// ===== Gamble Feature =====
+function openGamble() {
+  if (lastWinAmount <= 0) return;
+  document.getElementById('gambleAmount').textContent = '$' + lastWinAmount.toFixed(2);
+  document.getElementById('gambleCardDisplay').textContent = '?';
+  document.getElementById('gambleResult').textContent = '';
+  document.getElementById('gambleOverlay').classList.add('show');
+}
+
+async function handleGamble(choice) {
+  try {
+    const result = await api(`/games/${currentGame}/gamble`, {
+      method: 'POST',
+      body: { amount: lastWinAmount, choice }
+    });
+    
+    const suitSymbols = { hearts:'\u2665\ufe0f', diamonds:'\u2666\ufe0f', clubs:'\u2663\ufe0f', spades:'\u2660\ufe0f' };
+    const card = result.card;
+    document.getElementById('gambleCardDisplay').innerHTML = 
+      `<span style="color:${card.color === 'red' ? '#e74c3c' : '#fff'};font-size:4rem">${card.value} ${suitSymbols[card.suit] || card.suit}</span>`;
+    
+    if (result.won) {
+      document.getElementById('gambleResult').innerHTML = '<span style="color:#27ae60">YOU WON! Double!</span>';
+      lastWinAmount = result.amount;
+      document.getElementById('gambleAmount').textContent = '$' + result.amount.toFixed(2);
+    } else {
+      document.getElementById('gambleResult').innerHTML = '<span style="color:#e74c3c">YOU LOST!</span>';
+      lastWinAmount = 0;
+      setTimeout(collectGamble, 1500);
+    }
+    
+    updateBalance(result.balance);
+  } catch (err) {
+    notify(err.error || 'Gamble failed', 'error');
+    collectGamble();
+  }
+}
+
+function collectGamble() {
+  document.getElementById('gambleOverlay').classList.remove('show');
+}
+
+// ===== Auto Spin =====
+function toggleAutoSpin() {
+  if (autoSpin) {
+    autoSpin = false;
+    autoSpinCount = 0;
+  } else {
+    autoSpin = true;
+    autoSpinCount = 50;
+    if (!isSpinning) handleSpin();
+  }
+  updateAutoSpinBtn();
+}
+
+function updateAutoSpinBtn() {
+  const btn = document.getElementById('autoSpinBtn');
+  if (autoSpin) {
+    btn.textContent = `Stop (${autoSpinCount})`;
+    btn.classList.add('active');
+  } else {
+    btn.textContent = 'Autoplay';
+    btn.classList.remove('active');
+  }
+}
+
+// ===== Paytable =====
+function togglePaytable() {
+  document.getElementById('paytable').classList.toggle('show');
+}
+
+function buildPaytable(config) {
+  const grid = document.getElementById('paytableGrid');
+  grid.innerHTML = config.symbols.map(sym => {
+    const icon = SYMBOL_ICONS[sym.id] || '\u2753';
+    const paysHtml = sym.pays ? Object.entries(sym.pays)
+      .map(([count, pay]) => `${count}x = <span>${pay}</span>`)
+      .join(' | ') : '';
+    
+    const tags = [];
+    if (sym.isWild) tags.push('<span style="color:#FFD700">WILD</span>');
+    if (sym.isScatter) tags.push('<span style="color:#27ae60">SCATTER</span>');
+    if (sym.isBonus) tags.push('<span style="color:#e67e22">BONUS</span>');
+    
+    return `
+      <div class="paytable-item">
+        <div class="sym-icon">${icon}</div>
+        <div class="sym-name">${sym.name} ${tags.join(' ')}</div>
+        <div class="pays-list">${paysHtml}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ===== Init =====
+async function init() {
+  if (token) {
+    try {
+      const profile = await api('/auth/profile');
+      currentUser = profile;
+      updateUI();
+      showView('lobby');
+    } catch {
+      token = null;
+      localStorage.removeItem('slotToken');
+    }
+  }
+  
+  // Bet change listeners
+  document.getElementById('betInput').addEventListener('change', updateTotalBet);
+  document.getElementById('betInput').addEventListener('input', updateTotalBet);
+  
+  // Space bar to spin
+  document.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && document.getElementById('gameView').classList.contains('active')) {
+      e.preventDefault();
+      handleSpin();
+    }
+  });
+}
+
+init();
+</script>
+
+</body>
+</html>
